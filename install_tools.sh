@@ -90,9 +90,11 @@ fi
 # 7. Broot
 echo -e "${YELLOW}Installing broot...${NC}"
 if ! command -v broot >/dev/null 2>&1; then
-    VERSION=$(curl -s https://api.github.com/repos/Canop/broot/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
-    curl -L "https://github.com/Canop/broot/releases/download/${VERSION}/x86_64-linux-broot" -o "$HOME/.local/bin/broot"
+    VERSION=$(curl -s https://api.github.com/repos/Canop/broot/releases/latest | grep '"tag_name":' | sed -E 's/.*"v?([^"]+)".*/\1/')
+    curl -LO "https://github.com/Canop/broot/releases/download/v${VERSION}/broot_${VERSION}.zip"
+    unzip -j "broot_${VERSION}.zip" "x86_64-unknown-linux-gnu/broot" -d "$HOME/.local/bin"
     chmod +x "$HOME/.local/bin/broot"
+    rm "broot_${VERSION}.zip"
 else
     echo "broot is already installed."
 fi
@@ -129,7 +131,19 @@ else
     echo "Lazygit is already installed."
 fi
 
-# 11. Fish Shell (Official Standalone Binary)
+# 11. fzf (Official GitHub installer)
+echo -e "${YELLOW}Installing fzf...${NC}"
+if [ ! -d "$HOME/.fzf" ]; then
+    git clone --depth 1 https://github.com/junegunn/fzf.git "$HOME/.fzf"
+    # Run non-interactive install: --all enables completion and key bindings for all supported shells
+    "$HOME/.fzf/install" --all
+    # Ensure fzf binary is linked to ~/.local/bin if not already
+    ln -sf "$HOME/.fzf/bin/fzf" "$HOME/.local/bin/fzf"
+else
+    echo "fzf is already installed."
+fi
+
+# 12. Fish Shell (Official Standalone Binary)
 
 echo -e "${YELLOW}Installing Fish Shell...${NC}"
 if ! command -v fish >/dev/null 2>&1; then
@@ -144,8 +158,8 @@ if ! command -v fish >/dev/null 2>&1; then
     curl -L "$URL" -o /tmp/fish.tar.xz
     
     mkdir -p "$HOME/.local/share/fish-standalone"
-    tar -xJf /tmp/fish.tar.xz -C "$HOME/.local/share/fish-standalone" --strip-components=1
-    ln -sf "$HOME/.local/share/fish-standalone/bin/fish" "$HOME/.local/bin/fish"
+    tar -xJf /tmp/fish.tar.xz -C "$HOME/.local/share/fish-standalone"
+    ln -sf "$HOME/.local/share/fish-standalone/fish" "$HOME/.local/bin/fish"
     
     rm /tmp/fish.tar.xz
     echo "Fish installed successfully to ~/.local/bin/fish"

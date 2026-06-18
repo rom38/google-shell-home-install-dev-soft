@@ -14,6 +14,7 @@ All tools are configured to be installed in the user's home directory (`$HOME/.l
 - **lf**: Terminal file manager. Binary downloaded from GitHub.
 - **GitUI**: Specialized TUI client for Git (Rust).
 - **Lazygit**: Simple TUI client for Git (Go).
+- **fzf**: Command-line fuzzy finder. Installed via GitHub and integrated into Bash/Fish.
 - **Fish Shell**: Official standalone binary from GitHub Releases. Installed to `~/.local/share/fish-standalone` and linked to `~/.local/bin/fish`.
 
 ## Project Structure
