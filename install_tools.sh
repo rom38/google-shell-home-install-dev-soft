@@ -144,7 +144,17 @@ else
     echo "fd is already installed."
 fi
 
-# 12. fzf (Official GitHub installer)
+# 12. yq (YAML processor)
+echo -e "${YELLOW}Installing yq...${NC}"
+if ! command -v yq >/dev/null 2>&1; then
+    VERSION=$(curl -s https://api.github.com/repos/mikefarah/yq/releases/latest | grep '"tag_name":' | sed -E 's/.*"v?([^"]+)".*/\1/')
+    curl -L "https://github.com/mikefarah/yq/releases/download/v${VERSION}/yq_linux_amd64" -o "$HOME/.local/bin/yq"
+    chmod +x "$HOME/.local/bin/yq"
+else
+    echo "yq is already installed."
+fi
+
+# 13. fzf (Official GitHub installer)
 echo -e "${YELLOW}Installing fzf...${NC}"
 if [ ! -d "$HOME/.fzf" ]; then
     git clone --depth 1 https://github.com/junegunn/fzf.git "$HOME/.fzf"
