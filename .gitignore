@@ -1,0 +1,15 @@
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.log
+
+# Tool-specific
+node_modules/
+venv/
+.venv/
+__pycache__/
