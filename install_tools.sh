@@ -131,7 +131,20 @@ else
     echo "Lazygit is already installed."
 fi
 
-# 11. fzf (Official GitHub installer)
+# 11. fd (often called fdfind)
+echo -e "${YELLOW}Installing fd...${NC}"
+if ! command -v fd >/dev/null 2>&1; then
+    VERSION=$(curl -s https://api.github.com/repos/sharkdp/fd/releases/latest | grep '"tag_name":' | sed -E 's/.*"v?([^"]+)".*/\1/')
+    curl -LO "https://github.com/sharkdp/fd/releases/download/v${VERSION}/fd-v${VERSION}-x86_64-unknown-linux-musl.tar.gz"
+    tar -xzf "fd-v${VERSION}-x86_64-unknown-linux-musl.tar.gz" --strip-components=1 -C "$HOME/.local/bin" "fd-v${VERSION}-x86_64-unknown-linux-musl/fd"
+    # Create symlink for fdfind as requested
+    ln -sf "$HOME/.local/bin/fd" "$HOME/.local/bin/fdfind"
+    rm "fd-v${VERSION}-x86_64-unknown-linux-musl.tar.gz"
+else
+    echo "fd is already installed."
+fi
+
+# 12. fzf (Official GitHub installer)
 echo -e "${YELLOW}Installing fzf...${NC}"
 if [ ! -d "$HOME/.fzf" ]; then
     git clone --depth 1 https://github.com/junegunn/fzf.git "$HOME/.fzf"
