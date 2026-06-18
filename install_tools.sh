@@ -154,7 +154,27 @@ else
     echo "yq is already installed."
 fi
 
-# 13. fzf (Official GitHub installer)
+# 13. Neovim Providers (Python & Node.js)
+echo -e "${YELLOW}Installing Neovim providers (Python & Node.js)...${NC}"
+# Python provider via uv
+if command -v uv >/dev/null 2>&1; then
+    echo "Installing pynvim via uv..."
+    uv tool install pynvim || uv pip install pynvim --user
+fi
+
+# Node.js provider via fnm/npm
+if command -v fnm >/dev/null 2>&1; then
+    echo "Ensuring Node.js LTS is installed via fnm..."
+    # Set fnm environment for the script
+    export PATH="$HOME/.local/bin:$PATH"
+    eval "$(fnm env --use-on-cd)"
+    fnm install --lts
+    fnm use lts-latest || fnm use 24
+    echo "Installing neovim node package..."
+    npm install -g neovim
+fi
+
+# 14. fzf (Official GitHub installer)
 echo -e "${YELLOW}Installing fzf...${NC}"
 if [ ! -d "$HOME/.fzf" ]; then
     git clone --depth 1 https://github.com/junegunn/fzf.git "$HOME/.fzf"

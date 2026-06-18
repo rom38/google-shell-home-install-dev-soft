@@ -16,6 +16,7 @@ All tools are configured to be installed in the user's home directory (`$HOME/.l
 - **Lazygit**: Simple TUI client for Git (Go).
 - **fd (fdfind)**: A simple, fast and user-friendly alternative to 'find'. Binary downloaded from GitHub.
 - **yq**: Portable command-line YAML processor. Binary downloaded from GitHub.
+- **Neovim Providers**: `pynvim` (Python) and `neovim` (Node.js) packages installed via `uv` and `npm`.
 - **fzf**: Command-line fuzzy finder. Installed via GitHub and integrated into Bash/Fish.
 - **Fish Shell**: Official standalone binary from GitHub Releases. Installed to `~/.local/share/fish-standalone` and linked to `~/.local/bin/fish`.
 
