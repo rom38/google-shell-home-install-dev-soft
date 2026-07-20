@@ -19,6 +19,8 @@ All tools are configured to be installed in the user's home directory (`$HOME/.l
 - **Neovim Providers**: `pynvim` (Python) and `neovim` (Node.js) packages installed via `uv` and `npm`.
 - **fzf**: Command-line fuzzy finder. Installed via GitHub and integrated into Bash/Fish.
 - **Fish Shell**: Official standalone binary from GitHub Releases. Installed to `~/.local/share/fish-standalone` and linked to `~/.local/bin/fish`.
+- **quicssh-rs**: Rust implementation of SSH over QUIC. Binary located in `$HOME/.local/bin/quicssh-rs`.
+- **stunclient**: STUN client from the Stuntman project. Binary located in `$HOME/.local/bin/stunclient`.
 
 ## Project Structure
 - `/home/irk_cow/scripts/`: Contains utility and maintenance scripts.

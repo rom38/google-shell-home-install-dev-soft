@@ -186,8 +186,7 @@ else
     echo "fzf is already installed."
 fi
 
-# 12. Fish Shell (Official Standalone Binary)
-
+# 15. Fish Shell (Official Standalone Binary)
 echo -e "${YELLOW}Installing Fish Shell...${NC}"
 if ! command -v fish >/dev/null 2>&1; then
     echo "Fetching latest official standalone Fish binary..."
@@ -208,6 +207,36 @@ if ! command -v fish >/dev/null 2>&1; then
     echo "Fish installed successfully to ~/.local/bin/fish"
 else
     echo "Fish is already installed."
+fi
+
+# 16. quicssh-rs (SSH over QUIC)
+echo -e "${YELLOW}Installing quicssh-rs...${NC}"
+if ! command -v quicssh-rs >/dev/null 2>&1; then
+    VERSION=$(curl -s https://api.github.com/repos/oowl/quicssh-rs/releases/latest | grep '"tag_name":' | sed -E 's/.*"v?([^"]+)".*/\1/')
+    curl -L "https://github.com/oowl/quicssh-rs/releases/download/v${VERSION}/quicssh-Linux-x86_64-musl.tar.gz" -o /tmp/quicssh.tar.gz
+    tar -xzf /tmp/quicssh.tar.gz -C /tmp quicssh-rs
+    mv /tmp/quicssh-rs "$HOME/.local/bin/quicssh-rs"
+    chmod +x "$HOME/.local/bin/quicssh-rs"
+    rm /tmp/quicssh.tar.gz
+else
+    echo "quicssh-rs is already installed."
+fi
+
+# 17. stunclient (Stuntman)
+echo -e "${YELLOW}Installing stunclient...${NC}"
+if ! command -v stunclient >/dev/null 2>&1; then
+    if command -v apt-get >/dev/null 2>&1; then
+        echo "Installing stunclient dependencies (requires sudo)..."
+        sudo apt-get update && sudo apt-get install -y libboost-all-dev libssl-dev
+    fi
+    TEMP_DIR=$(mktemp -d)
+    git clone --depth 1 https://github.com/jselbie/stunserver.git "$TEMP_DIR"
+    (cd "$TEMP_DIR" && make)
+    cp "$TEMP_DIR/stunclient" "$HOME/.local/bin/stunclient"
+    chmod +x "$HOME/.local/bin/stunclient"
+    rm -rf "$TEMP_DIR"
+else
+    echo "stunclient is already installed."
 fi
 
 
